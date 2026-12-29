@@ -54,6 +54,11 @@ public final class Lameta2RicoCli implements Callable<Integer> {
             description = "Fields without RiC-O mapping: description (default) or drop.")
     String unmapped;
 
+    @Option(names = "--defined-folder", paramLabel = "IRI",
+            description = "The premis:StorageLocation that already stands for the project directory. "
+                    + "By default a new one is described.")
+    String definedFolderIri;
+
     @Override
     public Integer call() {
         PrintWriter err = spec.commandLine().getErr();
@@ -64,12 +69,14 @@ public final class Lameta2RicoCli implements Callable<Integer> {
             base = "urn:lameta2rico:" + (name == null ? "project" : name);
             err.println("Warning: no --prefix given; using " + base + ". Pass an HTTP prefix for publishable data.");
         }
-        ConverterOptions options = ConverterOptions.builder(base)
+        ConverterOptions.Builder options = ConverterOptions.builder(base)
                 .set(Lameta2RicoConverter.OPTION_INCLUDE_CONTACT_INFO, includeContactInfo)
-                .set(Lameta2RicoConverter.OPTION_UNMAPPED, unmapped)
-                .build();
+                .set(Lameta2RicoConverter.OPTION_UNMAPPED, unmapped);
+        if (definedFolderIri != null) {
+            options.set(Lameta2RicoConverter.OPTION_DEFINED_FOLDER_IRI, definedFolderIri);
+        }
         RDFFormat rdfFormat = RdfOutput.resolveFormat(format, output, RDFFormat.RDFXML);
-        RdfConverter converter = new Lameta2RicoConverter(projectDir, options);
+        RdfConverter converter = new Lameta2RicoConverter(projectDir, options.build());
         long count = RdfOutput.write(converter, output, rdfFormat);
         err.println("Wrote " + count + " statements to " + output + " (" + rdfFormat.getName() + ")");
         return 0;

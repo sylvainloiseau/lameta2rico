@@ -42,9 +42,10 @@ final class ProjectMapper {
         IRI pr = ctx.uris.project();
         ctx.sink.type(pr, RICO.RecordSet);
         ctx.sink.add(pr, RICO.hasRecordSetType, RicRst.Fonds);
+        ctx.storage.mapProjectDirectory(pr, project.name());
 
         FieldCursor f = new FieldCursor(project.metadata());
-        f.text("Title").ifPresent(v -> ctx.sink.literal(pr, RICO.title, v));
+        ctx.sink.literal(pr, RICO.name, RecordSetNames.ofProject(f.text("Title").orElse(project.name())));
         f.text("ProjectDescription").ifPresent(v -> ctx.sink.literal(pr, RICO.scopeAndContent, v));
         for (String field : List.of(VERNACULAR_LANGUAGE, ANALYSIS_LANGUAGE)) {
             f.text(field).flatMap(ctx.vocabulary::registerCodeAndName)
@@ -78,25 +79,25 @@ final class ProjectMapper {
         f.child("CustomFields").ifPresent(cf -> ctx.unmapped.handleCustomFields(pr, cf));
         ctx.unmapped.handle(pr, f.remaining());
 
-        folder(LametaLayout.SESSIONS_DIR);
-        folder(LametaLayout.PEOPLE_DIR);
+        folder(LametaLayout.SESSIONS_DIR, project.hasSessionsDirectory());
+        folder(LametaLayout.PEOPLE_DIR, project.hasPeopleDirectory());
         project.descriptionDocuments().ifPresent(files -> documentFolder(LametaLayout.DESCRIPTION_DOCUMENTS_DIR, files, Optional.of(pr)));
         project.otherDocuments().ifPresent(files -> documentFolder(LametaLayout.OTHER_DOCUMENTS_DIR, files, Optional.empty()));
     }
 
-    private IRI folder(String name) {
+    private IRI folder(String name, boolean isOnDisk) {
         IRI set = ctx.uris.projectFolder(name);
         ctx.sink.add(ctx.uris.project(), RICO.includesOrIncluded, set);
         ctx.sink.type(set, RICO.RecordSet);
         ctx.sink.add(set, RICO.hasRecordSetType, RicRst.Series);
-        ctx.sink.literal(set, RICO.title, name);
+        ctx.sink.literal(set, RICO.name, RecordSetNames.ofProjectFolder(name));
+        if (isOnDisk) {
+            ctx.storage.mapFolder(set, name);
+        }
         return set;
     }
 
     private void documentFolder(String name, List<DocumentFile> files, Optional<IRI> describes) {
-        IRI set = folder(name);
-        for (DocumentFile d : files) {
-            documents.map(d, set, name, List.of(), describes);
-        }
+        documents.mapAll(files, folder(name, true), name, List.of(), describes);
     }
 }

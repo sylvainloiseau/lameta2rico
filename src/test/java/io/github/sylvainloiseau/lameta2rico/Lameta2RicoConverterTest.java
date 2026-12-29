@@ -15,6 +15,7 @@ import org.eclipse.rdf4j.model.Model;
 import org.eclipse.rdf4j.model.Statement;
 import org.eclipse.rdf4j.model.Value;
 import org.eclipse.rdf4j.model.util.Models;
+import org.eclipse.rdf4j.model.vocabulary.DCTERMS;
 import org.eclipse.rdf4j.model.vocabulary.RDF;
 import org.eclipse.rdf4j.model.vocabulary.RDFS;
 import org.eclipse.rdf4j.model.vocabulary.SKOS;
@@ -27,7 +28,10 @@ import org.eclipse.rdf4j.sail.memory.MemoryStore;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import io.github.sylvainloiseau.lameta2rico.vocabulary.PREMIS;
+import io.github.sylvainloiseau.lameta2rico.vocabulary.PremisVocabularyTest;
 import io.github.sylvainloiseau.lameta2rico.vocabulary.RICO;
+import io.github.sylvainloiseau.lameta2rico.vocabulary.RelSubType;
 import io.github.sylvainloiseau.lameta2rico.vocabulary.RicRst;
 import io.github.sylvainloiseau.lameta2rico.vocabulary.RicoVocabularyTestAccess;
 import fr.cnrs.lacito.ricimporterplugin.ConverterOptions;
@@ -59,17 +63,22 @@ class Lameta2RicoConverterTest {
     @Test
     void onlyKnownVocabulariesAreUsed() throws IOException {
         Model ontology = RicoVocabularyTestAccess.ricO();
-        Set<String> allowedNamespaces = Set.of(RDF.NAMESPACE, RDFS.NAMESPACE, XSD.NAMESPACE, SKOS.NAMESPACE);
+        Model premis = PremisVocabularyTest.loadPremis();
+        Set<String> allowedNamespaces = Set.of(RDF.NAMESPACE, RDFS.NAMESPACE, XSD.NAMESPACE, SKOS.NAMESPACE,
+                DCTERMS.NAMESPACE, RelSubType.NAMESPACE);
         Model m = TestProjects.convert("Test");
         Set<IRI> terms = new HashSet<>(m.predicates());
         m.filter(null, RDF.TYPE, null).objects().forEach(o -> terms.add((IRI) o));
         for (IRI term : terms) {
             if (term.getNamespace().equals(RICO.NAMESPACE)) {
                 assertThat(ontology.contains(term, RDF.TYPE, null)).as("%s is in RiC-O 1.0.2", term).isTrue();
+            } else if (term.getNamespace().equals(PREMIS.NAMESPACE)) {
+                assertThat(premis.contains(term, RDF.TYPE, null)).as("%s is in PREMIS 3", term).isTrue();
             } else {
                 assertThat(allowedNamespaces).as("namespace of %s", term).contains(term.getNamespace());
             }
         }
+        assertThat(m.predicates()).extracting(IRI::getLocalName).as("rico:name is used instead").doesNotContain("title");
         assertThat(m.filter(null, RICO.hasRecordSetType, null).objects())
                 .allMatch(o -> o.stringValue().startsWith(RicRst.NAMESPACE));
         assertThat(m.objects().stream().map(Value::stringValue)).noneMatch(s -> s.startsWith("https://github.com/onset/lameta/"));
@@ -125,7 +134,7 @@ class Lameta2RicoConverterTest {
     void providerIsDiscoveredThroughServiceLoader() {
         RdfConverterProvider provider = RdfConverters.get("lameta");
         assertThat(provider).isInstanceOf(Lameta2RicoConverterProvider.class);
-        assertThat(provider.options()).extracting(o -> o.name()).containsExactly("includeContactInfo", "unmapped");
+        assertThat(provider.options()).extracting(o -> o.name()).containsExactly("includeContactInfo", "unmapped", "definedFolderIri");
         assertThat(provider.inputKind()).isEqualTo(InputKind.DIRECTORY);
         RdfConverter c = provider.create(TestProjects.project("Test"), ConverterOptions.of(TestProjects.BASE));
         assertThat(Models.isomorphic(c.toModel(), TestProjects.expectedTestModel())).isTrue();

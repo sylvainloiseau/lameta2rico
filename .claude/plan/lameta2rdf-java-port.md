@@ -1,5 +1,8 @@
 # Plan: port `parse_lameta.py` to a Java Maven module emitting RiC-O
 
+> Files (`FileUrl`, `FileType` of transcriptions) and names (`rico:title`) have changed since:
+> see [premis-files-and-names.md](premis-files-and-names.md).
+
 **Status (2026-10-15): implemented.** All steps of §6 are done, and `mvn verify` passes with
 65 tests. §9 lists the places where the implementation differs from the plan as first written;
 the sections below have been updated to match the code.

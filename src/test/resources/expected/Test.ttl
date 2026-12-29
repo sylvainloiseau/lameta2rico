@@ -1,5 +1,8 @@
 @prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
 @prefix ric-rst: <https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#> .
+@prefix premis: <http://www.loc.gov/premis/rdf/v3/> .
+@prefix relSubType: <http://id.loc.gov/vocabulary/preservation/relationshipSubType/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -18,13 +21,19 @@
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents>,
     <http://tuwari.huma-num.fr/corpus/tuwari/person/Joshua%20Kelekele/documents>, <http://tuwari.huma-num.fr/corpus/tuwari/person/Wilema%20Doe/documents>;
   rico:hasRecordSetType ric-rst:Series;
-  rico:title "People" .
+  rico:name "People (lameta application)";
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People> .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
-  rico:title "John Doe";
+  rico:name "John Doe (lameta application people directory)";
   rico:hasOrHadMainSubject <http://tuwari.huma-num.fr/corpus/tuwari/person/JD>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/John%20Doe>;
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents/record/John%20Doe_Consent.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/John%20Doe> a premis:StorageLocation;
+  rdf:value "People/John Doe";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/JD> a rico:Person;
   rico:name "John Doe";
@@ -58,7 +67,7 @@
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents/record/John%20Doe_Consent.txt>
   a rico:Record;
-  rico:title "John Doe_Consent.txt";
+  rico:name "John Doe_Consent.txt";
   rico:hasOrHadDigitalInstantiation <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents/instantiation/John%20Doe_Consent.txt>;
   rico:hasDocumentaryFormType <http://tuwari.huma-num.fr/corpus/tuwari/documentaryFormType/Consent>;
   skos:note "Notes";
@@ -66,10 +75,21 @@
   rico:generalDescription "CustomField1: CustomField1Value" .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents/instantiation/John%20Doe_Consent.txt>
-  a rico:Instantiation;
-  rico:title "John Doe_Consent.txt";
-  rico:identifier "People/John Doe/John Doe_Consent.txt";
-  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents/record/John%20Doe_Consent.txt> .
+  a rico:Instantiation, premis:Representation;
+  rico:name "John Doe_Consent.txt";
+  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/person/John%20Doe/documents/record/John%20Doe_Consent.txt>;
+  relSubType:inc <http://tuwari.huma-num.fr/corpus/tuwari/file/People/John%20Doe/John%20Doe_Consent.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/file/People/John%20Doe/John%20Doe_Consent.txt>
+  a premis:File;
+  premis:originalName "John Doe_Consent.txt";
+  premis:size "11"^^xsd:nonNegativeInteger;
+  premis:storedAt <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/John%20Doe/John%20Doe_Consent.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/John%20Doe/John%20Doe_Consent.txt>
+  a premis:StorageLocation;
+  rdf:value "People/John Doe/John Doe_Consent.txt";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/documentaryFormType/Consent> a rico:DocumentaryFormType;
   rico:name "Consent" .
@@ -86,8 +106,14 @@
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/Joshua%20Kelekele/documents> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
-  rico:title "Joshua Kelekele";
-  rico:hasOrHadMainSubject <http://tuwari.huma-num.fr/corpus/tuwari/person/JK> .
+  rico:name "Joshua Kelekele (lameta application people directory)";
+  rico:hasOrHadMainSubject <http://tuwari.huma-num.fr/corpus/tuwari/person/JK>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/Joshua%20Kelekele> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/Joshua%20Kelekele>
+  a premis:StorageLocation;
+  rdf:value "People/Joshua Kelekele";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/JK> a rico:Person;
   rico:name "Joshua Kelekele";
@@ -103,8 +129,13 @@
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/Wilema%20Doe/documents> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
-  rico:title "Wilema Doe";
-  rico:hasOrHadMainSubject <http://tuwari.huma-num.fr/corpus/tuwari/person/WD> .
+  rico:name "Wilema Doe (lameta application people directory)";
+  rico:hasOrHadMainSubject <http://tuwari.huma-num.fr/corpus/tuwari/person/WD>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/Wilema%20Doe> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People/Wilema%20Doe> a premis:StorageLocation;
+  rdf:value "People/Wilema Doe";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/person/WD> a rico:Person;
   rico:name "Wilema Doe";
@@ -116,7 +147,8 @@
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:Fonds;
-  rico:title "Test";
+  dcterms:relation mydata:storageLocation;
+  rico:name "Test (lameta application project)";
   rico:scopeAndContent "Description";
   rico:hasOrHadSomeMembersWithLanguage <http://tuwari.huma-num.fr/corpus/tuwari/language/tww>,
     <http://tuwari.huma-num.fr/corpus/tuwari/language/en>;
@@ -129,6 +161,9 @@
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/Sessions>,
     <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/People>, <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments>,
     <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments> .
+
+mydata:storageLocation a premis:StorageLocation;
+  rdfs:label "Test" .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/place/emplacement%2FAdresse> a rico:Place;
   rico:name "emplacement/Adresse";
@@ -161,49 +196,89 @@
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/Sessions> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:Series;
-  rico:title "Sessions";
+  rico:name "Sessions (lameta application)";
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions>;
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID>,
     <http://tuwari.huma-num.fr/corpus/tuwari/session/Session2_ID>, <http://tuwari.huma-num.fr/corpus/tuwari/session/Session4>,
     <http://tuwari.huma-num.fr/corpus/tuwari/session/SessionID3> .
 
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions> a premis:StorageLocation;
+  rdf:value "Sessions";
+  dcterms:isPartOf mydata:storageLocation .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/People> a premis:StorageLocation;
+  rdf:value "People";
+  dcterms:isPartOf mydata:storageLocation .
+
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:Series;
-  rico:title "DescriptionDocuments";
+  rico:name "DescriptionDocuments (lameta application)";
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/DescriptionDocuments>;
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments/record/idees.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/DescriptionDocuments> a premis:StorageLocation;
+  rdf:value "DescriptionDocuments";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments/record/idees.txt>
   a rico:Record;
-  rico:title "idees.txt";
+  rico:name "idees.txt";
   rico:hasOrHadDigitalInstantiation <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments/instantiation/idees.txt>;
   rico:describesOrDescribed <http://tuwari.huma-num.fr/corpus/tuwari/project/Test> .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments/instantiation/idees.txt>
-  a rico:Instantiation;
-  rico:title "idees.txt";
-  rico:identifier "DescriptionDocuments/idees.txt";
-  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments/record/idees.txt> .
+  a rico:Instantiation, premis:Representation;
+  rico:name "idees.txt";
+  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/DescriptionDocuments/record/idees.txt>;
+  relSubType:inc <http://tuwari.huma-num.fr/corpus/tuwari/file/DescriptionDocuments/idees.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/file/DescriptionDocuments/idees.txt> a premis:File;
+  premis:originalName "idees.txt";
+  premis:size "11"^^xsd:nonNegativeInteger;
+  premis:storedAt <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/DescriptionDocuments/idees.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/DescriptionDocuments/idees.txt>
+  a premis:StorageLocation;
+  rdf:value "DescriptionDocuments/idees.txt";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:Series;
-  rico:title "OtherDocuments";
+  rico:name "OtherDocuments (lameta application)";
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/OtherDocuments>;
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments/record/idees.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/OtherDocuments> a premis:StorageLocation;
+  rdf:value "OtherDocuments";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments/record/idees.txt>
   a rico:Record;
-  rico:title "idees.txt";
+  rico:name "idees.txt";
   rico:hasOrHadDigitalInstantiation <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments/instantiation/idees.txt> .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments/instantiation/idees.txt>
-  a rico:Instantiation;
-  rico:title "idees.txt";
-  rico:identifier "OtherDocuments/idees.txt";
-  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments/record/idees.txt> .
+  a rico:Instantiation, premis:Representation;
+  rico:name "idees.txt";
+  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/project/Test/OtherDocuments/record/idees.txt>;
+  relSubType:inc <http://tuwari.huma-num.fr/corpus/tuwari/file/OtherDocuments/idees.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/file/OtherDocuments/idees.txt> a premis:File;
+  premis:originalName "idees.txt";
+  premis:size "10"^^xsd:nonNegativeInteger;
+  premis:storedAt <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/OtherDocuments/idees.txt> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/OtherDocuments/idees.txt>
+  a premis:StorageLocation;
+  rdf:value "OtherDocuments/idees.txt";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
   rico:documents <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/activity>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session1_ID>;
   rico:identifier "Session1_ID";
-  rico:title "Session 1 Title";
+  rico:name "Session 1 Title";
   rico:hasOrHadSomeMembersWithLanguage <http://tuwari.huma-num.fr/corpus/tuwari/language/tww>,
     <http://tuwari.huma-num.fr/corpus/tuwari/language/en>;
   rico:isOrWasRegulatedBy <http://tuwari.huma-num.fr/corpus/tuwari/rule/access/O>;
@@ -217,6 +292,10 @@
   skos:note "Notes";
   rico:generalDescription "CustomField1: CustomField1Value", "CustomFieldB: CustomFieldBValue";
   rico:includesOrIncluded <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/record/131123_03_Source.WAV> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session1_ID> a premis:StorageLocation;
+  rdf:value "Sessions/Session1_ID";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/activity> a rico:Activity;
   rico:identifier "Session1_ID";
@@ -291,16 +370,27 @@
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/record/131123_03_Source.WAV>
   a rico:Record;
-  rico:title "131123_03_Source.WAV";
+  rico:name "131123_03_Source.WAV";
   rico:hasOrHadDigitalInstantiation <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/instantiation/131123_03_Source.WAV>;
   rico:hasDocumentaryFormType <http://tuwari.huma-num.fr/corpus/tuwari/documentaryFormType/Source>;
   rico:hasOrHadLanguage <http://tuwari.huma-num.fr/corpus/tuwari/language/tww>, <http://tuwari.huma-num.fr/corpus/tuwari/language/en> .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/instantiation/131123_03_Source.WAV>
-  a rico:Instantiation;
-  rico:title "131123_03_Source.WAV";
-  rico:identifier "Sessions/Session1_ID/131123_03_Source.WAV";
-  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/record/131123_03_Source.WAV> .
+  a rico:Instantiation, premis:Representation;
+  rico:name "131123_03_Source.WAV";
+  rico:isOrWasDigitalInstantiationOf <http://tuwari.huma-num.fr/corpus/tuwari/session/Session1_ID/record/131123_03_Source.WAV>;
+  relSubType:inc <http://tuwari.huma-num.fr/corpus/tuwari/file/Sessions/Session1_ID/131123_03_Source.WAV> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/file/Sessions/Session1_ID/131123_03_Source.WAV>
+  a premis:File;
+  premis:originalName "131123_03_Source.WAV";
+  premis:size "0"^^xsd:nonNegativeInteger;
+  premis:storedAt <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session1_ID/131123_03_Source.WAV> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session1_ID/131123_03_Source.WAV>
+  a premis:StorageLocation;
+  rdf:value "Sessions/Session1_ID/131123_03_Source.WAV";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/documentaryFormType/Source> a rico:DocumentaryFormType;
   rico:name "Source" .
@@ -314,12 +404,17 @@
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session2_ID> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
   rico:documents <http://tuwari.huma-num.fr/corpus/tuwari/session/Session2_ID/activity>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session2_ID>;
   rico:identifier "Session2_ID";
-  rico:title "How to wash the marita";
+  rico:name "How to wash the marita";
   rico:hasOrHadSomeMembersWithLanguage <http://tuwari.huma-num.fr/corpus/tuwari/language/tww>,
     <http://tuwari.huma-num.fr/corpus/tuwari/language/en>;
   rico:hasOrHadAllMembersWithRecordState <http://tuwari.huma-num.fr/corpus/tuwari/recordState/Incoming>;
   rico:creationDate "2021-09-07"^^xsd:date .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session2_ID> a premis:StorageLocation;
+  rdf:value "Sessions/Session2_ID";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session2_ID/activity> a rico:Activity;
   rico:identifier "Session2_ID";
@@ -343,13 +438,18 @@
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session4> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
   rico:documents <http://tuwari.huma-num.fr/corpus/tuwari/session/Session4/activity>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session4>;
   rico:identifier "Session4";
-  rico:title "public discussion about to young people misconduct";
+  rico:name "public discussion about to young people misconduct";
   rico:hasOrHadSomeMembersWithLanguage <http://tuwari.huma-num.fr/corpus/tuwari/language/tww>,
     <http://tuwari.huma-num.fr/corpus/tuwari/language/en>;
   rico:isOrWasRegulatedBy <http://tuwari.huma-num.fr/corpus/tuwari/rule/access/C>;
   rico:hasOrHadAllMembersWithRecordState <http://tuwari.huma-num.fr/corpus/tuwari/recordState/Incoming>;
   rico:creationDate "2021-09-23"^^xsd:date .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/Session4> a premis:StorageLocation;
+  rdf:value "Sessions/Session4";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/Session4/activity> a rico:Activity;
   rico:identifier "Session4";
@@ -373,8 +473,9 @@
 <http://tuwari.huma-num.fr/corpus/tuwari/session/SessionID3> a rico:RecordSet;
   rico:hasRecordSetType ric-rst:File;
   rico:documents <http://tuwari.huma-num.fr/corpus/tuwari/session/SessionID3/activity>;
+  dcterms:relation <http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/SessionID3>;
   rico:identifier "SessionID3";
-  rico:title "Going to town";
+  rico:name "Going to town";
   rico:hasOrHadSomeMembersWithLanguage <http://tuwari.huma-num.fr/corpus/tuwari/language/tww>,
     <http://tuwari.huma-num.fr/corpus/tuwari/language/en>;
   rico:hasOrHadAllMembersWithRecordState <http://tuwari.huma-num.fr/corpus/tuwari/recordState/Finished>;
@@ -382,6 +483,10 @@
   rico:hasOrHadSubject <http://tuwari.huma-num.fr/corpus/tuwari/concept/keyword/monologue>,
     <http://tuwari.huma-num.fr/corpus/tuwari/concept/keyword/unstagged>;
   rico:hasOrHadMainSubject <http://tuwari.huma-num.fr/corpus/tuwari/concept/topic/travel> .
+
+<http://tuwari.huma-num.fr/corpus/tuwari/storageLocation/Sessions/SessionID3> a premis:StorageLocation;
+  rdf:value "Sessions/SessionID3";
+  dcterms:isPartOf mydata:storageLocation .
 
 <http://tuwari.huma-num.fr/corpus/tuwari/session/SessionID3/activity> a rico:Activity;
   rico:identifier "SessionID3";

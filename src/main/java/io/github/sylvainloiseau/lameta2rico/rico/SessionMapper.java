@@ -12,7 +12,6 @@ import org.eclipse.rdf4j.model.vocabulary.SKOS;
 
 import io.github.sylvainloiseau.lameta2rico.lameta.LametaLayout;
 import io.github.sylvainloiseau.lameta2rico.lameta.model.Contribution;
-import io.github.sylvainloiseau.lameta2rico.lameta.model.DocumentFile;
 import io.github.sylvainloiseau.lameta2rico.lameta.model.Folder;
 import io.github.sylvainloiseau.lameta2rico.lameta.xml.XmlElement;
 import io.github.sylvainloiseau.lameta2rico.vocabulary.RICO;
@@ -42,6 +41,7 @@ final class SessionMapper {
         ctx.sink.type(s, RICO.RecordSet);
         ctx.sink.add(s, RICO.hasRecordSetType, RicRst.File);
         ctx.sink.add(s, RICO.documents, a);
+        ctx.storage.mapFolder(s, folder.relativePath());
         ctx.sink.type(a, RICO.Activity);
 
         XmlElement metadata = folder.metadata();
@@ -51,7 +51,7 @@ final class SessionMapper {
             ctx.sink.literal(a, RICO.identifier, v);
         });
         f.text("title").ifPresent(v -> {
-            ctx.sink.literal(s, RICO.title, v);
+            ctx.sink.literal(s, RICO.name, v);
             ctx.sink.literal(a, RICO.name, v);
         });
 
@@ -113,9 +113,7 @@ final class SessionMapper {
         f.child("CustomFields").ifPresent(cf -> ctx.unmapped.handleCustomFields(s, cf));
         ctx.unmapped.handle(s, f.remaining());
 
-        for (DocumentFile d : folder.files()) {
-            documents.map(d, s, folder.dirName(), languages, Optional.empty());
-        }
+        documents.mapAll(folder.files(), s, folder.dirName(), languages, Optional.empty());
     }
 
     private IRI activityType(String facet, String value) {

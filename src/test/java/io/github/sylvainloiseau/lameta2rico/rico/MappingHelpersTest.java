@@ -52,6 +52,8 @@ class MappingHelpersTest {
         assertThat(uris.vocabulary("place", null, "emplacement/Adresse").stringValue())
                 .isEqualTo("http://ex.org/c/place/emplacement%2FAdresse");
         assertThat(uris.agent("Déposant").stringValue()).isEqualTo("http://ex.org/c/agent/D%C3%A9posant");
+        assertThat(uris.file("My Folder/ a&b.txt").stringValue()).isEqualTo("http://ex.org/c/file/My%20Folder/%20a%26b.txt");
+        assertThat(uris.storageLocation("My Folder").stringValue()).isEqualTo("http://ex.org/c/storageLocation/My%20Folder");
     }
 
     @Test

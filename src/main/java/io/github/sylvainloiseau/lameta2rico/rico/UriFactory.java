@@ -2,6 +2,8 @@ package io.github.sylvainloiseau.lameta2rico.rico;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.util.Values;
@@ -82,7 +84,31 @@ public final class UriFactory {
         return Values.iri(base + "/" + kind + (facet == null ? "" : "/" + encode(facet)) + "/" + encode(value));
     }
 
+    /** The project directory itself, when the application gives no storage location for it. */
+    public IRI storageLocation() {
+        return Values.iri(base + "/storageLocation");
+    }
+
+    /** @param relativePath path of a file or folder from the project directory, with {@code /} */
+    public IRI storageLocation(String relativePath) {
+        return Values.iri(base + "/storageLocation/" + encodePath(relativePath));
+    }
+
+    /** @param relativePath path of the file from the project directory, with {@code /} */
+    public IRI file(String relativePath) {
+        return Values.iri(base + "/file/" + encodePath(relativePath));
+    }
+
     static String encode(String segment) {
-        return URLEncoder.encode(segment.strip(), StandardCharsets.UTF_8).replace("+", "%20");
+        return encodeAsIs(segment.strip());
+    }
+
+    /** Keeps the {@code /}, and the spaces around a name: {@code " a.txt"} and {@code "a.txt"} are two files. */
+    static String encodePath(String relativePath) {
+        return Arrays.stream(relativePath.split("/")).map(UriFactory::encodeAsIs).collect(Collectors.joining("/"));
+    }
+
+    private static String encodeAsIs(String segment) {
+        return URLEncoder.encode(segment, StandardCharsets.UTF_8).replace("+", "%20");
     }
 }

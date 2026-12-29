@@ -74,6 +74,14 @@ class Lameta2RicoCliTest {
     }
 
     @Test
+    void definedFolder() throws IOException {
+        Path out = tmp.resolve("out.nt");
+        assertThat(run("-p", TestProjects.BASE, "--defined-folder", "http://example.org/folder", project(), out.toString())).isZero();
+        assertThat(Files.readString(out)).contains("<http://purl.org/dc/terms/isPartOf> <http://example.org/folder>")
+                .doesNotContain("<" + TestProjects.BASE + "/storageLocation>");
+    }
+
+    @Test
     void conversionErrorExitsWithOneAndWritesNothing() {
         Path out = tmp.resolve("out.ttl");
         assertThat(run("-p", TestProjects.BASE, tmp.resolve("missing").toString(), out.toString())).isEqualTo(1);
@@ -84,6 +92,7 @@ class Lameta2RicoCliTest {
     @Test
     void badOptionValuesExitWithOne() {
         assertThat(run("--unmapped", "keep", project(), tmp.resolve("o.ttl").toString())).isEqualTo(1);
+        assertThat(run("--defined-folder", "no iri", project(), tmp.resolve("o.ttl").toString())).isEqualTo(1);
         assertThat(run("-f", "docx", project(), tmp.resolve("o.ttl").toString())).isEqualTo(1);
         assertThat(err.toString()).contains("docx");
     }
