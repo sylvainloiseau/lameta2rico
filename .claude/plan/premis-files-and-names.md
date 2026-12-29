@@ -1,6 +1,11 @@
 # Plan: files in PREMIS, transcriptions and names (release 0.0.2)
 
-Status: **to implement** (written 2026-12-29, your answers of the same day included: §10).
+Status: **steps 1 to 5 of §9 implemented** (2026-12-29), on the local branches `premis-files` of `lameta2rico` and
+`lameta-defined-folder` of FieldArchive. Remaining: merge, tag `v0.0.2` and the version in FieldArchive (§8).
+
+Two things were added in FieldArchive during the implementation: a file associated by hand before the sync was indeed shown
+twice, which is corrected (§7.5); and the report of the last import (`app:lastImport`) gives the name of the folder and
+relative paths, so that the absolute path is written with the folder only (§7.2).
 
 Changes in the plugin and in FieldArchive, then a release:
 
