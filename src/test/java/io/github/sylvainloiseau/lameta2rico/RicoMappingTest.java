@@ -3,6 +3,7 @@ package io.github.sylvainloiseau.lameta2rico;
 import static io.github.sylvainloiseau.lameta2rico.TestProjects.iri;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.Set;
 
 import org.eclipse.rdf4j.model.IRI;
@@ -58,7 +59,7 @@ class RicoMappingTest {
         void recordSetFonds() {
             assertThat(has(PROJECT, RDF.TYPE, RICO.RecordSet)).isTrue();
             assertThat(has(PROJECT, RICO.hasRecordSetType, RicRst.Fonds)).isTrue();
-            assertThat(strings(PROJECT, RICO.title)).containsExactly("Test");
+            assertThat(strings(PROJECT, RICO.name)).containsExactly("Test (lameta application project)");
             assertThat(strings(PROJECT, RICO.scopeAndContent)).containsExactly("Description");
         }
 
@@ -100,6 +101,9 @@ class RicoMappingTest {
                     iri("/project/Test/Sessions"), iri("/project/Test/People"),
                     iri("/project/Test/DescriptionDocuments"), iri("/project/Test/OtherDocuments"));
             assertThat(has(iri("/project/Test/Sessions"), RICO.hasRecordSetType, RicRst.Series)).isTrue();
+            for (String folder : List.of("Sessions", "People", "DescriptionDocuments", "OtherDocuments")) {
+                assertThat(strings(iri("/project/Test/" + folder), RICO.name)).containsExactly(folder + " (lameta application)");
+            }
         }
     }
 
@@ -143,6 +147,7 @@ class RicoMappingTest {
         void documentsRecordSet() {
             IRI docs = iri("/person/John%20Doe/documents");
             assertThat(objects(docs, RICO.hasOrHadMainSubject)).containsExactly(JD);
+            assertThat(strings(docs, RICO.name)).containsExactly("John Doe (lameta application people directory)");
             assertThat(has(iri("/project/Test/People"), RICO.includesOrIncluded, docs)).isTrue();
             IRI consent = iri("/person/John%20Doe/documents/record/John%20Doe_Consent.txt");
             assertThat(objects(consent, RICO.hasDocumentaryFormType)).containsExactly(iri("/documentaryFormType/Consent"));
@@ -157,7 +162,7 @@ class RicoMappingTest {
             assertThat(has(SESSION1, RICO.hasRecordSetType, RicRst.File)).isTrue();
             assertThat(objects(SESSION1, RICO.documents)).containsExactly(ACTIVITY1);
             assertThat(has(ACTIVITY1, RDF.TYPE, RICO.Activity)).isTrue();
-            assertThat(strings(SESSION1, RICO.title)).containsExactly("Session 1 Title");
+            assertThat(strings(SESSION1, RICO.name)).containsExactly("Session 1 Title");
             assertThat(strings(ACTIVITY1, RICO.name)).containsExactly("Session 1 Title");
         }
 
@@ -218,7 +223,8 @@ class RicoMappingTest {
             assertThat(objects(WAV_RECORD, RICO.hasOrHadDigitalInstantiation)).containsExactly(WAV_INSTANTIATION);
             assertThat(has(WAV_INSTANTIATION, RDF.TYPE, RICO.Instantiation)).isTrue();
             assertThat(objects(WAV_INSTANTIATION, RICO.isOrWasDigitalInstantiationOf)).containsExactly(WAV_RECORD);
-            assertThat(strings(WAV_INSTANTIATION, RICO.identifier)).containsExactly("Sessions/Session1_ID/131123_03_Source.WAV");
+            assertThat(strings(WAV_RECORD, RICO.name)).containsExactly("131123_03_Source.WAV");
+            assertThat(strings(WAV_INSTANTIATION, RICO.name)).containsExactly("131123_03_Source.WAV");
         }
 
         @Test

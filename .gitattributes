@@ -1,0 +1,2 @@
+# The tests compare the sizes of these files: git must not change their line endings.
+src/test/resources/LametaProjects/** -text

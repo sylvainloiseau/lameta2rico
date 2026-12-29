@@ -52,6 +52,15 @@ final class RdfSink {
         }
     }
 
+    /** Adds a path or a file name as it is: its spaces are part of it. */
+    void path(Resource subject, IRI predicate, String path) {
+        add(subject, predicate, VF.createLiteral(path));
+    }
+
+    void nonNegativeInteger(Resource subject, IRI predicate, long value) {
+        add(subject, predicate, VF.createLiteral(Long.toString(value), XSD.NON_NEGATIVE_INTEGER));
+    }
+
     /** Adds an {@code xsd:date} literal when {@code value} is an ISO date, else a plain literal. */
     void date(Resource subject, IRI predicate, String value) {
         if (value == null || value.isBlank()) {

@@ -37,7 +37,11 @@ public class Lameta2RicoConverterProvider implements RdfConverterProvider {
                         "Emit the howToContact field of people (personal data)", "false"),
                 new OptionDescriptor(Lameta2RicoConverter.OPTION_UNMAPPED,
                         "Fields without RiC-O mapping: 'description' (rico:generalDescription \"label: value\") or 'drop'",
-                        "description"));
+                        "description"),
+                new OptionDescriptor(Lameta2RicoConverter.OPTION_DEFINED_FOLDER_IRI,
+                        "IRI of the premis:StorageLocation that stands for the project directory; "
+                                + "by default a new one is described",
+                        null));
     }
 
     @Override

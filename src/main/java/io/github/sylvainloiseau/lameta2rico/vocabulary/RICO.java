@@ -43,6 +43,7 @@ public final class RICO {
     public static final IRI hasActivityType = term("hasActivityType");
     public static final IRI hasCreator = term("hasCreator");
     public static final IRI hasDocumentaryFormType = term("hasDocumentaryFormType");
+    public static final IRI hasGeneticLinkToRecordResource = term("hasGeneticLinkToRecordResource");
     public static final IRI hasOrHadAgentName = term("hasOrHadAgentName");
     public static final IRI hasOrHadAllMembersWithRecordState = term("hasOrHadAllMembersWithRecordState");
     public static final IRI hasOrHadDemographicGroup = term("hasOrHadDemographicGroup");
@@ -77,7 +78,6 @@ public final class RICO {
     public static final IRI publicationDate = term("publicationDate");
     public static final IRI scopeAndContent = term("scopeAndContent");
     public static final IRI textualValue = term("textualValue");
-    public static final IRI title = term("title");
 
     private RICO() {
     }

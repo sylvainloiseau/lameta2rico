@@ -3,9 +3,11 @@ package io.github.sylvainloiseau.lameta2rico.lameta;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.stream.Stream;
 
 import org.slf4j.Logger;
@@ -55,7 +57,9 @@ public final class LametaProjectReader {
         Path projectFile = findDescriptionFile(projectRoot, LametaLayout.PROJECT_SUFFIX, true).orElseThrow();
         XmlElement metadata = LametaXmlReader.read(projectFile);
         return new LametaProject(projectRoot, projectRoot.getFileName().toString(), metadata,
+                Files.isDirectory(projectRoot.resolve(LametaLayout.PEOPLE_DIR)),
                 readFolders(projectRoot, LametaLayout.PEOPLE_DIR, LametaLayout.PERSON_SUFFIX),
+                Files.isDirectory(projectRoot.resolve(LametaLayout.SESSIONS_DIR)),
                 readFolders(projectRoot, LametaLayout.SESSIONS_DIR, LametaLayout.SESSION_SUFFIX),
                 readDocumentFolder(projectRoot, LametaLayout.DESCRIPTION_DOCUMENTS_DIR),
                 readDocumentFolder(projectRoot, LametaLayout.OTHER_DOCUMENTS_DIR));
@@ -83,7 +87,7 @@ public final class LametaProjectReader {
                 }
                 return XmlElement.empty("");
             });
-            folders.add(new Folder(entry.getFileName().toString(), entry, metadata,
+            folders.add(new Folder(entry.getFileName().toString(), entry, relativePath(projectRoot, entry), metadata,
                     readDocuments(projectRoot, entry, descriptionFile)));
         }
         return folders;
@@ -113,8 +117,7 @@ public final class LametaProjectReader {
             Optional<XmlElement> meta = Files.isRegularFile(metaFile)
                     ? readMetadata(metaFile)
                     : Optional.empty();
-            String relative = projectRoot.relativize(f).toString().replace(f.getFileSystem().getSeparator(), "/");
-            documents.add(new DocumentFile(f, relative, meta));
+            documents.add(new DocumentFile(f, relativePath(projectRoot, f), sizeInBytes(f), meta));
         }
         for (Path f : list(dir)) {
             String name = f.getFileName().toString();
@@ -124,6 +127,21 @@ public final class LametaProjectReader {
             }
         }
         return documents;
+    }
+
+    /** With {@code /} separators, and in Unicode NFC so that the same project gives the same paths on every system. */
+    private static String relativePath(Path projectRoot, Path path) {
+        String relativePath = projectRoot.relativize(path).toString().replace(path.getFileSystem().getSeparator(), "/");
+        return Normalizer.normalize(relativePath, Normalizer.Form.NFC);
+    }
+
+    private static OptionalLong sizeInBytes(Path file) {
+        try {
+            return OptionalLong.of(Files.size(file));
+        } catch (IOException e) {
+            LOG.warn("Cannot read the size of {}: {}", file, e.toString());
+            return OptionalLong.empty();
+        }
     }
 
     /** {@code <dir>/<dirname><suffix>}, else the only {@code *<suffix>} file of {@code dir}. */

@@ -9,7 +9,6 @@ import org.eclipse.rdf4j.model.vocabulary.SKOS;
 
 import io.github.sylvainloiseau.lameta2rico.lameta.LametaLayout;
 import io.github.sylvainloiseau.lameta2rico.lameta.model.Contribution;
-import io.github.sylvainloiseau.lameta2rico.lameta.model.DocumentFile;
 import io.github.sylvainloiseau.lameta2rico.lameta.model.Folder;
 import io.github.sylvainloiseau.lameta2rico.vocabulary.RICO;
 import io.github.sylvainloiseau.lameta2rico.vocabulary.RicRst;
@@ -39,8 +38,9 @@ final class PersonMapper {
         ctx.sink.add(ctx.uris.projectFolder(LametaLayout.PEOPLE_DIR), RICO.includesOrIncluded, documentSet);
         ctx.sink.type(documentSet, RICO.RecordSet);
         ctx.sink.add(documentSet, RICO.hasRecordSetType, RicRst.File);
-        ctx.sink.literal(documentSet, RICO.title, folder.dirName());
+        ctx.sink.literal(documentSet, RICO.name, RecordSetNames.ofPersonFolder(folder.dirName()));
         ctx.sink.add(documentSet, RICO.hasOrHadMainSubject, person);
+        ctx.storage.mapFolder(documentSet, folder.relativePath());
 
         ctx.sink.type(person, RICO.Person);
         FieldCursor f = new FieldCursor(folder.metadata());
@@ -72,8 +72,6 @@ final class PersonMapper {
         f.child("CustomFields").ifPresent(cf -> ctx.unmapped.handleCustomFields(person, cf));
         ctx.unmapped.handle(person, f.remaining());
 
-        for (DocumentFile d : folder.files()) {
-            documents.map(d, documentSet, folder.dirName(), List.of(), Optional.empty());
-        }
+        documents.mapAll(folder.files(), documentSet, folder.dirName(), List.of(), Optional.empty());
     }
 }

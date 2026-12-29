@@ -31,8 +31,12 @@ class LametaProjectReaderTest {
         assertThat(session1.files()).singleElement().satisfies(f -> {
             assertThat(f.fileName()).isEqualTo("131123_03_Source.WAV");
             assertThat(f.relativePath()).isEqualTo("Sessions/Session1_ID/131123_03_Source.WAV");
+            assertThat(f.sizeInBytes()).hasValue(0);
             assertThat(f.meta()).isPresent();
         });
+        assertThat(session1.relativePath()).isEqualTo("Sessions/Session1_ID");
+        assertThat(p.hasSessionsDirectory()).isTrue();
+        assertThat(p.hasPeopleDirectory()).isTrue();
     }
 
     @Test
